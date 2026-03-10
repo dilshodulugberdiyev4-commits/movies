@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kinolar</title>
+    <style>
+        .container { border: 5px solid black; padding: 20px; width: fit-content; }
+        .title-box { border: 3px solid yellow; color: red; text-align: center; width: 150px; margin: 0 auto 20px; font-weight: bold; }
+        .movie-list { display: flex; gap: 15px; }
+        .movie-card { border: 2px solid green; padding: 10px; width: 120px; text-align: center; }
+        .poster-border { border: 2px solid red; margin-bottom: 5px; }
+        .movie-name { color: #0080ff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title-box">KINOLAR</div>
+
+        <div class="movie-list">
+            {% for movie in movies %}
+            <div class="movie-card">
+                <div class="poster-border">
+                    <img src="{{ movie.image.url }}" width="100%">
+                </div>
+                <a href="{% url 'movie_detail' movie.pk %}" class="movie-name">name</a>
+            </div>
+            {% empty %}
+                <p>Hozircha kinolar yo'q. Admin panelga kiring!</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

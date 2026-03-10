@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Batafsil</title>
+    <style>
+        .detail-container { border: 3px solid blue; padding: 20px; width: 350px; font-family: sans-serif; }
+        .header { color: gold; text-align: center; font-size: 24px; margin-bottom: 10px; }
+        .main-img-box { border: 3px solid red; margin-bottom: 15px; }
+        .info-box { border: 2px solid green; padding: 15px; line-height: 1.6; }
+        .label-name { color: green; }
+        .label-cat { color: #0080ff; }
+        .label-time { color: gold; }
+        .label-price { color: brown; }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <div class="header">Batafsil</div>
+
+        <div class="main-img-box">
+            <img src="{{ movie.image.url }}" width="100%">
+        </div>
+
+        <div class="info-box">
+            <p><b class="label-name">name:</b> {{ movie.name }}</p>
+            <p><b>description:</b> {{ movie.description }}</p>
+            <p><b class="label-cat">category:</b> {{ movie.category }}</p>
+            <p><b class="label-time">time:</b> {{ movie.time }}</p>
+            <p><b class="label-price">price:</b> {{ movie.price }} сум</p>
+            <p style="color: grey;"><b>invented_date:</b> {{ movie.invented_date }}</p>
+        </div>
+
+        <br>
+        <a href="{% url 'movie_list' %}">⬅ Orqaga qaytish</a>
+    </div>
+</body>
+</html>
